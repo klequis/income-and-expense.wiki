@@ -1,12 +1,10 @@
-# Database Collections
-
 ## accounts
 
-The accounts collection contains information about each bank account. 
+The accounts collection contains information about each financial account. 
 
 ```
 {
-  "_id": ObjectId("5e46eef3626be23800bbb040"),
+  "_id": ObjectId, // MongoDB generated
   "acctId": "[name].[institutionName].[accountType].[accountNumLast4]",
   "dataFileName": "[name].[institutionName].[accountType].[accountNumLast4].csv",
   "hasHeaders: boolean,
@@ -26,7 +24,8 @@ The accounts collection contains information about each bank account.
 
 ### `fieldToCol`
 
-`fieldToCol` is an `Object` in the accounts collection. A property for each possible field in data collection. Each field property has a `col` property and optionally a `parse` property.
+`colMap` 
+ A property for each possible field in data collection. Each field property has a `col` property and optionally a `parse` property.
 
 - `col` is the column in the data file in which the data for this field can be found. For example, if populating `fieldToCol.date.col` and the data (csv) file has the date in its second col, this field would contain `2`.
 - `parse` is specific to data files that have a single Amount field instead of separate Credit & Debit fields. When a file has a single Amount column it could contain 
